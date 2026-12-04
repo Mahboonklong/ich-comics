@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ICH COMICS | วรรณกรรมพื้นบ้าน</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- แถบนำทางด้านบน -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="#home" class="brand" id="brand-home">
+        <span class="brand-badge">ICH</span>
+        <span class="brand-text">COMICS</span>
+      </a>
+      <div class="nav-links">
+        <a href="#home" class="nav-link active" id="nav-home">หน้าแรก</a>
+        <a href="#library" class="nav-link" id="nav-library">คลังวรรณกรรม</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== หน้าหลัก (HOME VIEW) ==================== -->
+  <main id="home-view">
+    <!-- ภาพส่วนหัว (header.JPG) -->
+    <header class="site-header">
+      <img src="assets/pomhom/header.JPG" alt="ICH COMICS วรรณกรรมพื้นบ้าน" class="header-img" />
+    </header>
+
+    <!-- สไลด์แบนเนอร์ (banner1.JPG - banner5.JPG) -->
+    <section class="banner-section container">
+      <div class="slider-wrapper" id="banner-slider">
+        <div class="slider-track" id="slider-track"></div>
+        <button class="slider-btn prev" id="slider-prev" aria-label="ภาพก่อนหน้า">&#10094;</button>
+        <button class="slider-btn next" id="slider-next" aria-label="ภาพถัดไป">&#10095;</button>
+        <div class="slider-dots" id="slider-dots"></div>
+      </div>
+    </section>
+
+    <!-- ชั้นหนังสือวรรณกรรมพื้นบ้าน -->
+    <section class="library-section container" id="library">
+      <div class="section-heading">
+        <h2>คลังวรรณกรรมพื้นบ้าน</h2>
+        <p>เลือกเรื่องที่ต้องการเพื่อเริ่มอ่าน</p>
+      </div>
+      <div class="comic-grid" id="comic-grid">
+        <!-- การ์ดเรื่องต่างๆ จะถูกสร้างอัตโนมัติจาก script.js -->
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== หน้าอ่านการ์ตูน (READER VIEW) ==================== -->
+  <section id="reader-view" class="hidden">
+    <!-- แถบความคืบหน้าการอ่าน -->
+    <div class="reading-progress-track">
+      <div class="reading-progress-bar" id="reading-progress-bar"></div>
+    </div>
+
+    <!-- แถบเครื่องมือด้านบนของหน้าอ่าน -->
+    <div class="reader-toolbar">
+      <div class="reader-toolbar-inner">
+        <button class="btn-secondary" id="back-to-home">&#8592; กลับหน้าหลัก</button>
+        <h1 class="reader-title" id="reader-title">ชื่อเรื่อง</h1>
+        <div class="reader-controls">
+          <button class="mode-btn active" id="mode-vertical" title="เลื่อนอ่านลงล่าง">เลื่อนอ่าน</button>
+          <button class="mode-btn" id="mode-single" title="เปิดทีละหน้า">ทีละหน้า</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- พื้นที่แสดงหน้าการ์ตูน -->
+    <div class="reader-stage" id="reader-stage"></div>
+
+    <!-- แถบควบคุมสำหรับโหมดเปิดทีละหน้า -->
+    <div class="single-page-nav hidden" id="single-page-nav">
+      <button class="btn-primary" id="page-prev">&#10094; หน้าก่อนหน้า</button>
+      <span class="page-indicator" id="page-indicator">1 / 6</span>
+      <button class="btn-primary" id="page-next">หน้าถัดไป &#10095;</button>
+    </div>
+
+    <!-- ปุ่มจบตอน / กลับด้านบน -->
+    <div class="reader-footer container">
+      <button class="btn-secondary" id="scroll-top-btn">&#8593; กลับขึ้นด้านบน</button>
+      <button class="btn-primary" id="finish-read-btn">กลับไปเลือกเรื่องอื่น</button>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="current-year"></span> ICH COMICS — โครงการวรรณกรรมพื้นบ้านและมรดกภูมิปัญญาทางวัฒนธรรม</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
