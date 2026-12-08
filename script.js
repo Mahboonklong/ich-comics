@@ -6,30 +6,24 @@ const BANNERS = [
   { src: "assets/pomhom/banner2.JPG", alt: "แบนเนอร์ ตำนานนางผมหอม 2" },
   { src: "assets/pomhom/banner3.JPG", alt: "แบนเนอร์ ตำนานนางผมหอม 3" },
   { src: "assets/pomhom/banner4.JPG", alt: "แบนเนอร์ ตำนานนางผมหอม 4" },
-  { src: "assets/pomhom/banner5.JPG", alt: "แบนเนอร์ ตำนานนางผมหอม 5" }
+  { src: "assets/pomhom/banner5.JPG", alt: "แบนเนอร์ ตำนานนางผมหอม 5" },
+  { src: "assets/pomhom/banner6.JPG", alt: "แบนเนอร์ ตำนานนางผมหอม 6" }
 ];
 
-// ==========================================
-// 2. คลังข้อมูลวรรณกรรมพื้นบ้าน
-//    (หากเพิ่มเรื่องที่ 2 ในอนาคต ให้เพิ่ม Object ต่อท้ายในอาเรย์นี้)
-// ==========================================
 const COMICS = [
   {
     id: "pomhom",
     title: "ตำนานนางผมหอม",
     category: "วรรณกรรมพื้นบ้าน",
     description: "เรื่องเล่ามรดกภูมิปัญญาทางวัฒนธรรม ตำนานหญิงสาวผู้มีกลิ่นผมหอมอันเลื่องลือ",
-    cover: "assets/pomhom/cover.jpg",
+    cover: "assets/pomhom/cover.JPG",
     pages: [
-      "assets/pomhom/page1.JPG",
-      "assets/pomhom/page2.JPG",
-      "assets/pomhom/page3.JPG",
-      "assets/pomhom/page4.JPG",
-      "assets/pomhom/page5.JPG",
-      "assets/pomhom/page6.JPG",
-      "assets/pomhom/page7.JPG",
-      "assets/pomhom/page8.JPG",
-      "assets/pomhom/page9.JPG"
+      "assets/pomhom/1_page4.jpg",
+      "assets/pomhom/2_page2.jpg",
+      "assets/pomhom/3_page6.jpg",
+      "assets/pomhom/4_page5.jpg",
+      "assets/pomhom/5_page1.jpg",
+      "assets/pomhom/6_page3.jpg"
     ]
   }
 ];
