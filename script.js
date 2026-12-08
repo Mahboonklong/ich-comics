@@ -19,14 +19,17 @@ const COMICS = [
     title: "ตำนานนางผมหอม",
     category: "วรรณกรรมพื้นบ้าน",
     description: "เรื่องเล่ามรดกภูมิปัญญาทางวัฒนธรรม ตำนานหญิงสาวผู้มีกลิ่นผมหอมอันเลื่องลือ",
-    cover: "assets/pomhom/cover.JPG",
+    cover: "assets/pomhom/cover.jpg",
     pages: [
-      "assets/pomhom/page1.jpg",
-      "assets/pomhom/page2.jpg",
-      "assets/pomhom/page3.jpg",
-      "assets/pomhom/page4.jpg",
-      "assets/pomhom/page5.jpg",
-      "assets/pomhom/page6.jpg"
+      "assets/pomhom/page1.JPG",
+      "assets/pomhom/page2.JPG",
+      "assets/pomhom/page3.JPG",
+      "assets/pomhom/page4.JPG",
+      "assets/pomhom/page5.JPG",
+      "assets/pomhom/page6.JPG",
+      "assets/pomhom/page7.JPG",
+      "assets/pomhom/page8.JPG",
+      "assets/pomhom/page9.JPG"
     ]
   }
 ];
