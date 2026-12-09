@@ -1,115 +1,137 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="th" data-theme="light">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ตำนานนางผมหอม — Minimal Webtoon</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>คลังวรรณกรรมพื้นบ้าน | ตำนานนางผมหอม</title>
+
+  <!-- Google Fonts (Thai & Display) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Google Material Symbols Rounded -->
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,0..1,0" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <!-- แถบนำทางด้านบน (หน้าหลัก) -->
-  <header id="main-navbar" class="navbar">
-    <div class="container navbar-inner">
-      <a href="#home" class="brand" id="brand-link">
-        <span class="brand-dot"></span>
-        <span>MINIMAL TOON</span>
-      </a>
-      <button id="theme-toggle" class="icon-btn" aria-label="สลับโหมดสี" title="สลับโหมดสว่าง/มืด">
-        <span id="theme-icon">☾</span>
+
+  <!-- Material 3 Top App Bar -->
+  <header class="top-app-bar" id="topAppBar">
+    <div class="app-bar-left">
+      <button class="icon-btn hidden" id="backToLibraryBtn" aria-label="กลับหน้าคลังวรรณกรรม" title="กลับหน้าคลังวรรณกรรม">
+        <span class="material-symbols-rounded">arrow_back</span>
+      </button>
+      <div class="brand-title" id="appBarTitle">
+        <span class="material-symbols-rounded brand-icon">auto_stories</span>
+        <span>คลังวรรณกรรมพื้นบ้าน</span>
+      </div>
+    </div>
+
+    <div class="app-bar-actions">
+      <button class="icon-btn hidden" id="viewModeBtn" aria-label="สลับโหมดการอ่าน" title="สลับโหมดทีละหน้า / เลื่อนอ่านทั้งหมด">
+        <span class="material-symbols-rounded" id="viewModeIcon">view_agenda</span>
+      </button>
+      <button class="icon-btn" id="themeToggleBtn" aria-label="สลับโหมดกลางวัน-กลางคืน" title="สลับโหมดสว่าง / มืด">
+        <span class="material-symbols-rounded" id="themeIcon">dark_mode</span>
       </button>
     </div>
   </header>
 
-  <!-- หน้าหลักของเรื่อง (Series Page) -->
-  <main id="home-view" class="view">
-    <!-- แบนเนอร์หัวเว็บ -->
-    <section class="hero-banner">
-      <img id="series-header-img" src="" alt="แบนเนอร์เรื่อง" />
-      <div class="hero-gradient"></div>
+  <!-- ==================== VIEW 1: หน้าคลังวรรณกรรม (LIBRARY) ==================== -->
+  <main id="libraryView" class="view-section">
+    <!-- Hero Section -->
+    <section class="hero-card">
+      <img src="assets/pomhom/header.JPG" alt="ภาพปกส่วนหัวคลังวรรณกรรมพื้นบ้าน" class="hero-bg">
+      <div class="hero-overlay">
+        <span class="m3-chip-badge">มรดกภูมิปัญญาทางวัฒนธรรม (ICH)</span>
+        <h1>ห้องสมุดวรรณกรรมพื้นบ้านดิจิทัล</h1>
+        <p>สืบสานเรื่องเล่า นิทานพื้นบ้าน และตำนานท้องถิ่นไทยในรูปแบบหนังสือภาพอินเทอร์แอกทีฟ</p>
+        <button class="m3-btn-filled" id="heroStartBtn">
+          <span class="material-symbols-rounded">menu_book</span>
+          เริ่มอ่าน "ตำนานนางผมหอม"
+        </button>
+      </div>
     </section>
 
-    <div class="container content-wrap">
-      <!-- ข้อมูลเรื่องและปก -->
-      <section class="series-card">
-        <div class="cover-wrap">
-          <img id="series-cover-img" src="" alt="ปกเรื่อง" />
-        </div>
-        <div class="series-info">
-          <div class="tags" id="series-tags"></div>
-          <h1 id="series-title"></h1>
-          <p class="series-author" id="series-author"></p>
-          <p class="series-synopsis" id="series-synopsis"></p>
-          <div class="series-actions">
-            <button id="start-reading-btn" class="btn-primary">เริ่มอ่านตอนที่ 1</button>
-          </div>
-        </div>
-      </section>
+    <!-- Bookshelf Grid -->
+    <section class="library-container">
+      <div class="section-header">
+        <h2>รายการวรรณกรรม</h2>
+        <span class="story-count" id="storyCount">1 เรื่อง</span>
+      </div>
+      <div class="story-grid" id="storyGrid">
+        <!-- การ์ดเรื่องจะถูกสร้างอัตโนมัติจาก js/stories.js -->
+      </div>
+    </section>
+  </main>
 
-      <!-- รายการตอนทั้งหมด -->
-      <section class="episodes-section">
-        <div class="section-header">
-          <h2>รายการตอน</h2>
-          <span id="episode-count" class="muted-text"></span>
-        </div>
-        <div id="episode-list" class="episode-list"></div>
-      </section>
+  <!-- ==================== VIEW 2: หน้าอ่านวรรณกรรม (READER) ==================== -->
+  <main id="readerView" class="view-section hidden">
+    <!-- Chapter Selector Chips -->
+    <nav class="chapter-rail" aria-label="เลือกตอน">
+      <div class="chapter-chips" id="chapterChips">
+        <!-- ปุ่มตอนที่ 1-6 สร้างอัตโนมัติ -->
+      </div>
+    </nav>
+
+    <!-- Reading Progress Bar -->
+    <div class="progress-track">
+      <div class="progress-indicator" id="progressBar"></div>
     </div>
 
-    <footer class="site-footer">
-      <div class="container">
-        <p>© 2026 Minimal Webtoon — ตำนานนางผมหอม</p>
+    <!-- Single Page Reader Container -->
+    <article class="reader-stage" id="singlePageMode">
+      <div class="chapter-banner-card">
+        <img id="currentBannerImg" src="" alt="ภาพแบนเนอร์ประจำตอน" loading="lazy">
+        <div class="banner-caption">
+          <span class="chapter-label" id="currentChapterLabel">ตอนที่ 1</span>
+          <h2 id="currentChapterTitle">ตำนานนางผมหอม</h2>
+        </div>
       </div>
+
+      <div class="page-surface">
+        <img id="currentPageImg" src="" alt="หน้าวรรณกรรม" class="page-image" title="คลิกเพื่อขยายภาพเต็มจอ">
+        <button class="fab-zoom" id="zoomBtn" aria-label="ขยายภาพเต็มจอ" title="ขยายภาพเต็มจอ">
+          <span class="material-symbols-rounded">zoom_in</span>
+        </button>
+      </div>
+    </article>
+
+    <!-- Scroll / Continuous Reader Container -->
+    <article class="reader-scroll-stage hidden" id="scrollPageMode">
+      <!-- แสดงครบทุกตอนต่อเนื่อง -->
+    </article>
+
+    <!-- Material 3 Floating Bottom Navigation Bar -->
+    <footer class="reader-bottom-bar" id="readerBottomBar">
+      <button class="m3-btn-tonal" id="prevPageBtn">
+        <span class="material-symbols-rounded">chevron_left</span>
+        <span class="btn-label">ตอนก่อนหน้า</span>
+      </button>
+
+      <div class="page-counter" id="pageCounter">1 / 6</div>
+
+      <button class="m3-btn-filled" id="nextPageBtn">
+        <span class="btn-label">ตอนถัดไป</span>
+        <span class="material-symbols-rounded">chevron_right</span>
+      </button>
     </footer>
   </main>
 
-  <!-- หน้าอ่านเว็บตูน (Reader View) -->
-  <section id="reader-view" class="view hidden" aria-label="หน้าอ่านการ์ตูน">
-    <!-- แถบความคืบหน้าการอ่าน -->
-    <div class="progress-track">
-      <div id="reading-progress" class="progress-fill"></div>
-    </div>
+  <!-- ==================== FULLSCREEN LIGHTBOX (ZOOM) ==================== -->
+  <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true" aria-label="ดูภาพขนาดเต็ม">
+    <button class="icon-btn lightbox-close" id="closeLightboxBtn" aria-label="ปิดหน้าต่างขยาย">
+      <span class="material-symbols-rounded">close</span>
+    </button>
+    <img id="lightboxImg" src="" alt="ภาพขยายเต็มจอ">
+  </div>
 
-    <!-- แถบควบคุมด้านบน -->
-    <div id="reader-top-bar" class="reader-bar reader-top">
-      <div class="reader-bar-inner">
-        <button id="back-home-btn" class="text-btn">← กลับหน้ารวมตอน</button>
-        <div class="reader-title-wrap">
-          <select id="episode-select" class="episode-select" aria-label="เลือกตอน"></select>
-        </div>
-        <button id="reader-theme-toggle" class="icon-btn" aria-label="สลับโหมดสี">
-          <span id="reader-theme-icon">☾</span>
-        </button>
-      </div>
-    </div>
+  <!-- Snackbar Notification -->
+  <div class="snackbar" id="snackbar" role="status" aria-live="polite"></div>
 
-    <!-- พื้นที่แสดงภาพเว็บตูนแนวตั้ง -->
-    <div id="reader-canvas" class="reader-canvas">
-      <div id="reader-images" class="reader-images"></div>
-
-      <!-- ปุ่มเปลี่ยนตอนท้ายหน้า -->
-      <div class="reader-end-nav">
-        <p class="end-label" id="end-episode-label"></p>
-        <div class="end-buttons">
-          <button id="end-prev-btn" class="btn-outline">← ตอนก่อนหน้า</button>
-          <button id="end-home-btn" class="btn-outline">สารบัญ</button>
-          <button id="end-next-btn" class="btn-primary">ตอนถัดไป →</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- แถบควบคุมด้านล่าง -->
-    <div id="reader-bottom-bar" class="reader-bar reader-bottom">
-      <div class="reader-bar-inner">
-        <button id="prev-ep-btn" class="text-btn">← ตอนก่อนหน้า</button>
-        <button id="scroll-top-btn" class="text-btn">↑ บนสุด</button>
-        <button id="next-ep-btn" class="text-btn">ตอนถัดไป →</button>
-      </div>
-    </div>
-  </section>
-
-  <script src="script.js"></script>
+  <script src="js/stories.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>
