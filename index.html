@@ -3,94 +3,111 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ICH COMICS | วรรณกรรมพื้นบ้าน</title>
+  <title>KRAM TOON — เว็บตูนสไตล์มินิมอล</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&family=Sarabun:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- แถบนำทางด้านบน -->
-  <nav class="navbar">
-    <div class="nav-container">
-      <a href="#home" class="brand" id="brand-home">
-        <span class="brand-badge">ICH</span>
-        <span class="brand-text">COMICS</span>
-      </a>
-      <div class="nav-links">
-        <a href="#home" class="nav-link active" id="nav-home">หน้าแรก</a>
-        <a href="#library" class="nav-link" id="nav-library">คลังวรรณกรรม</a>
-      </div>
+
+  <!-- Header หลัก (ใช้ในหน้าแรกและหน้าเลือกตอน) -->
+  <header id="main-header" class="header">
+    <div class="container header-inner">
+      <a href="#home" class="brand">KRAM<span>TOON</span></a>
+      <button id="theme-toggle" class="icon-btn" aria-label="สลับโหมดสี" title="สลับโหมดสว่าง/มืด">
+        <span class="theme-icon">☾</span>
+      </button>
     </div>
-  </nav>
+  </header>
 
-  <!-- ==================== หน้าหลัก (HOME VIEW) ==================== -->
-  <main id="home-view">
-    <!-- ภาพส่วนหัว (header.JPG) -->
-    <header class="site-header">
-      <img src="assets/pomhom/header.JPG" alt="ICH COMICS วรรณกรรมพื้นบ้าน" class="header-img" />
-    </header>
+  <!-- 1. หน้าคลังเรื่อง (Home View) -->
+  <main id="home-view" class="container section">
+    <div class="hero-minimal">
+      <p class="eyebrow">ORIGINAL FOLKLORE WEBTOON</p>
+      <h1>เรื่องเล่าพื้นบ้านในลายเส้นร่วมสมัย</h1>
+      <p class="subtitle">พื้นที่อ่านเว็บตูนแบบเรียบง่าย ไร้สิ่งรบกวน โฟกัสที่เรื่องราวและภาพวาด</p>
+    </div>
 
-    <!-- สไลด์แบนเนอร์ (banner1.JPG - banner5.JPG) -->
-    <section class="banner-section container">
-      <div class="slider-wrapper" id="banner-slider">
-        <div class="slider-track" id="slider-track"></div>
-        <button class="slider-btn prev" id="slider-prev" aria-label="ภาพก่อนหน้า">&#10094;</button>
-        <button class="slider-btn next" id="slider-next" aria-label="ภาพถัดไป">&#10095;</button>
-        <div class="slider-dots" id="slider-dots"></div>
+    <div class="section-label">คลังเรื่องทั้งหมด</div>
+    <div id="story-grid" class="story-grid"></div>
+  </main>
+
+  <!-- 2. หน้าข้อมูลเรื่องและรายการตอน (Detail View) -->
+  <main id="detail-view" class="container section hidden">
+    <a href="#home" class="back-link">← กลับหน้าคลังเรื่อง</a>
+
+    <section class="story-hero">
+      <div id="detail-cover-wrap" class="detail-cover-wrap"></div>
+      <div class="detail-meta">
+        <div id="detail-tags" class="tags"></div>
+        <h1 id="detail-title"></h1>
+        <p id="detail-author" class="author"></p>
+        <p id="detail-synopsis" class="synopsis"></p>
+        <div class="detail-actions">
+          <button id="start-read-btn" class="btn-primary">เริ่มอ่านตอนที่ 1</button>
+        </div>
       </div>
     </section>
 
-    <!-- ชั้นหนังสือวรรณกรรมพื้นบ้าน -->
-    <section class="library-section container" id="library">
-      <div class="section-heading">
-        <h2>คลังวรรณกรรมพื้นบ้าน</h2>
-        <p>เลือกเรื่องที่ต้องการเพื่อเริ่มอ่าน</p>
+    <section class="episodes-section">
+      <div class="episodes-header">
+        <h2>รายการตอน</h2>
+        <span id="episode-count" class="muted"></span>
       </div>
-      <div class="comic-grid" id="comic-grid">
-        <!-- การ์ดเรื่องต่างๆ จะถูกสร้างอัตโนมัติจาก script.js -->
-      </div>
+      <div id="episode-list" class="episode-list"></div>
     </section>
   </main>
 
-  <!-- ==================== หน้าอ่านการ์ตูน (READER VIEW) ==================== -->
-  <section id="reader-view" class="hidden">
-    <!-- แถบความคืบหน้าการอ่าน -->
-    <div class="reading-progress-track">
-      <div class="reading-progress-bar" id="reading-progress-bar"></div>
-    </div>
-
-    <!-- แถบเครื่องมือด้านบนของหน้าอ่าน -->
-    <div class="reader-toolbar">
-      <div class="reader-toolbar-inner">
-        <button class="btn-secondary" id="back-to-home">&#8592; กลับหน้าหลัก</button>
-        <h1 class="reader-title" id="reader-title">ชื่อเรื่อง</h1>
-        <div class="reader-controls">
-          <button class="mode-btn active" id="mode-vertical" title="เลื่อนอ่านลงล่าง">เลื่อนอ่าน</button>
-          <button class="mode-btn" id="mode-single" title="เปิดทีละหน้า">ทีละหน้า</button>
+  <!-- 3. หน้าอ่านเว็บตูน (Reader View) -->
+  <div id="reader-view" class="reader-view hidden">
+    <!-- แถบด้านบน (ซ่อนอัตโนมัติเมื่อแตะหน้าจอ) -->
+    <div id="reader-top-bar" class="reader-bar reader-top-bar">
+      <div class="reader-bar-inner">
+        <button id="reader-back-btn" class="icon-btn" aria-label="กลับหน้ารายการตอน">←</button>
+        <div class="reader-title-group">
+          <span id="reader-story-title" class="reader-story-title"></span>
+          <strong id="reader-ep-title" class="reader-ep-title"></strong>
         </div>
+        <button id="reader-theme-toggle" class="icon-btn" aria-label="สลับโหมดสี">
+          <span class="theme-icon">☾</span>
+        </button>
+      </div>
+      <div class="progress-track">
+        <div id="reading-progress" class="progress-fill"></div>
       </div>
     </div>
 
-    <!-- พื้นที่แสดงหน้าการ์ตูน -->
-    <div class="reader-stage" id="reader-stage"></div>
+    <!-- พื้นที่แสดงภาพเว็บตูนแนวตั้ง -->
+    <div id="reader-panels" class="reader-panels"></div>
 
-    <!-- แถบควบคุมสำหรับโหมดเปิดทีละหน้า -->
-    <div class="single-page-nav hidden" id="single-page-nav">
-      <button class="btn-primary" id="page-prev">&#10094; หน้าก่อนหน้า</button>
-      <span class="page-indicator" id="page-indicator">1 / 6</span>
-      <button class="btn-primary" id="page-next">หน้าถัดไป &#10095;</button>
+    <!-- กล่องท้ายตอน -->
+    <div class="reader-end-box">
+      <p id="reader-end-label" class="muted"></p>
+      <div class="reader-end-actions">
+        <button id="end-prev-btn" class="btn-outline">ตอนก่อนหน้า</button>
+        <button id="end-list-btn" class="btn-outline">สารบัญ</button>
+        <button id="end-next-btn" class="btn-primary">ตอนถัดไป</button>
+      </div>
     </div>
 
-    <!-- ปุ่มจบตอน / กลับด้านบน -->
-    <div class="reader-footer container">
-      <button class="btn-secondary" id="scroll-top-btn">&#8593; กลับขึ้นด้านบน</button>
-      <button class="btn-primary" id="finish-read-btn">กลับไปเลือกเรื่องอื่น</button>
+    <!-- แถบควบคุมด้านล่าง -->
+    <div id="reader-bottom-bar" class="reader-bar reader-bottom-bar">
+      <div class="reader-bar-inner bottom-controls">
+        <button id="prev-ep-btn" class="nav-btn">← ก่อนหน้า</button>
+        <select id="episode-select" class="ep-select" aria-label="เลือกตอน"></select>
+        <button id="next-ep-btn" class="nav-btn">ถัดไป →</button>
+      </div>
     </div>
-  </section>
 
-  <footer class="site-footer">
-    <p>&copy; <span id="current-year"></span> ICH COMICS — โครงการวรรณกรรมพื้นบ้านและมรดกภูมิปัญญาทางวัฒนธรรม</p>
+    <!-- ปุ่มเลื่อนขึ้นบนสุด -->
+    <button id="scroll-top-btn" class="scroll-top-btn hidden" aria-label="กลับขึ้นด้านบน">↑</button>
+  </div>
+
+  <footer id="main-footer" class="footer">
+    <div class="container">
+      <p>© 2026 KRAM TOON — Minimal Webtoon Reader</p>
+    </div>
   </footer>
 
   <script src="script.js"></script>
